@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Goのバージョンはgo.modで決まるが、mise-actionの既定のキャッシュキーはgo.modを含まない。
+      # キーにgo.modのハッシュを含めないと、Goの更新後も古いGoと、そのGoでビルドしたmiseのツールが復元される。古いGoでビルドしたツールは新しいGoのソースを扱えずに失敗することがある。
+      - name: Set up mise
+        uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
+        with:
+          cache_key: "{{default}}-${{ hashFiles('go.mod') }}"
+
+      - name: Build
+        run: mise run build
