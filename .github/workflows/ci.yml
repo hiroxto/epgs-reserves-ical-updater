@@ -22,5 +22,11 @@ jobs:
         with:
           cache_key: "{{default}}-${{ hashFiles('go.mod') }}"
 
+      - name: Check formatting
+        run: mise run fmt:check
+
+      - name: Vet
+        run: mise run vet
+
       - name: Build
         run: mise run build

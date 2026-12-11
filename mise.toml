@@ -4,3 +4,17 @@ idiomatic_version_file_enable_tools = ['go']
 [tasks.build]
 description = 'バイナリをビルドする'
 run = 'go build -o epgs-reserves-ical-updater .'
+
+[tasks.'fmt:check']
+description = 'Goのコードがgofmtで整形済みか確認する'
+run = '''
+unformatted=$(git ls-files -z '*.go' | xargs -0 gofmt -l)
+if [ -n "$unformatted" ]; then
+  printf '%s\n' "$unformatted"
+  exit 1
+fi
+'''
+
+[tasks.vet]
+description = 'go vetで静的解析を実行する'
+run = 'go vet ./...'
