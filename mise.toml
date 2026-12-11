@@ -1,2 +1,6 @@
 [settings]
 idiomatic_version_file_enable_tools = ['go']
+
+[tasks.build]
+description = 'バイナリをビルドする'
+run = 'go build -o epgs-reserves-ical-updater .'
